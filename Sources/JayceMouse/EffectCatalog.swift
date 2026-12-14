@@ -13,49 +13,49 @@ enum EffectCatalog {
         case .hotkey(let h):
             switch h {
             case .missionControl: return "Mission Control"
-            case .appExpose: return tr("App Exposé", "Exposé ứng dụng")
-            case .showDesktop: return tr("Show Desktop", "Hiển thị màn hình nền")
+            case .appExpose: return tr("App Exposé", "Exposé ứng dụng", "应用 Exposé")
+            case .showDesktop: return tr("Show Desktop", "Hiển thị màn hình nền", "显示桌面")
             case .spotlight: return "Spotlight"
-            case .lookUp: return tr("Look Up & Data Detectors", "Tra cứu & Bộ phát hiện dữ liệu")
-            case .appSwitcher: return tr("App Switcher", "Trình chuyển ứng dụng")
-            case .moveLeftSpace: return tr("Move Left a Space", "Sang Space bên trái")
-            case .moveRightSpace: return tr("Move Right a Space", "Sang Space bên phải")
+            case .lookUp: return tr("Look Up & Data Detectors", "Tra cứu & Bộ phát hiện dữ liệu", "查找与数据检测器")
+            case .appSwitcher: return tr("App Switcher", "Trình chuyển ứng dụng", "应用切换器")
+            case .moveLeftSpace: return tr("Move Left a Space", "Sang Space bên trái", "向左移动桌面")
+            case .moveRightSpace: return tr("Move Right a Space", "Sang Space bên phải", "向右移动桌面")
             case .launchpad: return "Launchpad"
-            case .notificationCenter: return tr("Notification Center", "Trung tâm thông báo")
-            case .doNotDisturb: return tr("Do Not Disturb", "Không làm phiền")
+            case .notificationCenter: return tr("Notification Center", "Trung tâm thông báo", "通知中心")
+            case .doNotDisturb: return tr("Do Not Disturb", "Không làm phiền", "勿扰模式")
             case .siri: return "Siri"
             }
-        case .smartZoom: return tr("Smart Zoom (experimental)", "Thu phóng thông minh (thử nghiệm)")
+        case .smartZoom: return tr("Smart Zoom (experimental)", "Thu phóng thông minh (thử nghiệm)", "智能缩放（实验性）")
         case .keyboard(let combo): return KeyNames.describe(combo)
-        case .mouseButton(let b): return b == 2 ? tr("Middle Click", "Nhấn chuột giữa") : tr("Button \(b + 1) Click", "Nhấn nút \(b + 1)")
+        case .mouseButton(let b): return b == 2 ? tr("Middle Click", "Nhấn chuột giữa", "中键点击") : tr("Button \(b + 1) Click", "Nhấn nút \(b + 1)", "按键 \(b + 1) 点击")
         case .system(let k):
             switch k {
-            case .brightnessUp: return tr("Brightness Up", "Tăng độ sáng")
-            case .brightnessDown: return tr("Brightness Down", "Giảm độ sáng")
-            case .volumeUp: return tr("Volume Up", "Tăng âm lượng")
-            case .volumeDown: return tr("Volume Down", "Giảm âm lượng")
-            case .mute: return tr("Mute", "Tắt tiếng")
-            case .playPause: return tr("Play / Pause", "Phát / Tạm dừng")
-            case .nextTrack: return tr("Next Track", "Bài tiếp theo")
-            case .previousTrack: return tr("Previous Track", "Bài trước")
-            case .keyboardBrightnessUp: return tr("Keyboard Backlight Up", "Tăng đèn bàn phím")
-            case .keyboardBrightnessDown: return tr("Keyboard Backlight Down", "Giảm đèn bàn phím")
+            case .brightnessUp: return tr("Brightness Up", "Tăng độ sáng", "增加亮度")
+            case .brightnessDown: return tr("Brightness Down", "Giảm độ sáng", "降低亮度")
+            case .volumeUp: return tr("Volume Up", "Tăng âm lượng", "增加音量")
+            case .volumeDown: return tr("Volume Down", "Giảm âm lượng", "降低音量")
+            case .mute: return tr("Mute", "Tắt tiếng", "静音")
+            case .playPause: return tr("Play / Pause", "Phát / Tạm dừng", "播放 / 暂停")
+            case .nextTrack: return tr("Next Track", "Bài tiếp theo", "下一曲")
+            case .previousTrack: return tr("Previous Track", "Bài trước", "上一曲")
+            case .keyboardBrightnessUp: return tr("Keyboard Backlight Up", "Tăng đèn bàn phím", "增加键盘背光")
+            case .keyboardBrightnessDown: return tr("Keyboard Backlight Down", "Giảm đèn bàn phím", "降低键盘背光")
             }
-        case .back: return tr("Back", "Quay lại")
-        case .forward: return tr("Forward", "Tiến tới")
+        case .back: return tr("Back", "Quay lại", "后退")
+        case .forward: return tr("Forward", "Tiến tới", "前进")
         case .drag(let d):
             switch d {
-            case .twoFingerSwipe: return tr("Scroll & Navigate", "Cuộn & Điều hướng")
-            case .threeFingerSwipe: return tr("Spaces & Mission Control", "Spaces & Mission Control")
+            case .twoFingerSwipe: return tr("Scroll & Navigate", "Cuộn & Điều hướng", "滚动与导航")
+            case .threeFingerSwipe: return tr("Spaces & Mission Control", "Spaces & Mission Control", "桌面与调度中心")
             }
         case .scroll(let s):
             switch s {
-            case .zoom: return tr("Zoom", "Thu phóng")
-            case .horizontalScroll: return tr("Horizontal Scroll", "Cuộn ngang")
-            case .quickScroll: return tr("Quick Scroll", "Cuộn nhanh")
-            case .preciseScroll: return tr("Precise Scroll", "Cuộn chính xác")
-            case .spacesSwitch: return tr("Switch Spaces", "Chuyển Space")
-            case .desktopAndLaunchpad: return tr("Desktop & Launchpad", "Màn hình nền & Launchpad")
+            case .zoom: return tr("Zoom", "Thu phóng", "缩放")
+            case .horizontalScroll: return tr("Horizontal Scroll", "Cuộn ngang", "水平滚动")
+            case .quickScroll: return tr("Quick Scroll", "Cuộn nhanh", "快速滚动")
+            case .preciseScroll: return tr("Precise Scroll", "Cuộn chính xác", "精准滚动")
+            case .spacesSwitch: return tr("Switch Spaces", "Chuyển Space", "切换桌面")
+            case .desktopAndLaunchpad: return tr("Desktop & Launchpad", "Màn hình nền & Launchpad", "桌面与启动台")
             }
         }
     }
@@ -109,9 +109,9 @@ enum EffectCatalog {
     static func groups(for gesture: ButtonGesture) -> [EffectGroup] {
         switch gesture {
         case .drag:
-            return [EffectGroup(title: tr("Gestures", "Cử chỉ"), effects: DragEffect.allCases.map { .drag($0) })]
+            return [EffectGroup(title: tr("Gestures", "Cử chỉ", "手势"), effects: DragEffect.allCases.map { .drag($0) })]
         case .scroll:
-            return [EffectGroup(title: tr("While scrolling", "Khi cuộn"), effects: ScrollEffect.allCases.map { .scroll($0) })]
+            return [EffectGroup(title: tr("While scrolling", "Khi cuộn", "滚动时"), effects: ScrollEffect.allCases.map { .scroll($0) })]
         default:
             return [
                 EffectGroup(title: "macOS", effects: [
@@ -120,9 +120,9 @@ enum EffectCatalog {
                     .hotkey(.lookUp), .smartZoom,
                 ]),
                 EffectGroup(title: "Spaces", effects: [.hotkey(.moveLeftSpace), .hotkey(.moveRightSpace)]),
-                EffectGroup(title: tr("Navigation", "Điều hướng"), effects: [.back, .forward]),
-                EffectGroup(title: tr("Media & Display", "Đa phương tiện & Màn hình"), effects: SystemKey.allCases.map { .system($0) }),
-                EffectGroup(title: tr("Mouse", "Chuột"), effects: [.mouseButton(2)]),
+                EffectGroup(title: tr("Navigation", "Điều hướng", "导航"), effects: [.back, .forward]),
+                EffectGroup(title: tr("Media & Display", "Đa phương tiện & Màn hình", "媒体与显示"), effects: SystemKey.allCases.map { .system($0) }),
+                EffectGroup(title: tr("Mouse", "Chuột", "鼠标"), effects: [.mouseButton(2)]),
             ]
         }
     }
@@ -146,19 +146,19 @@ enum KeyNames {
         if combo.modifiers.contains(.option) { out += "⌥" }
         if combo.modifiers.contains(.shift) { out += "⇧" }
         if combo.modifiers.contains(.command) { out += "⌘" }
-        return out + (names[combo.keyCode] ?? tr("Key \(combo.keyCode)", "Phím \(combo.keyCode)"))
+        return out + (names[combo.keyCode] ?? tr("Key \(combo.keyCode)", "Phím \(combo.keyCode)", "按键 \(combo.keyCode)"))
     }
 }
 
 extension ButtonGesture {
     var title: String {
         switch self {
-        case .click: return tr("Click", "Nhấn")
-        case .doubleClick: return tr("Double Click", "Nhấn đúp")
-        case .tripleClick: return tr("Triple Click", "Nhấn ba lần")
-        case .hold: return tr("Hold", "Giữ")
-        case .drag: return tr("Click & Drag", "Nhấn & Kéo")
-        case .scroll: return tr("Click & Scroll", "Nhấn & Cuộn")
+        case .click: return tr("Click", "Nhấn", "点击")
+        case .doubleClick: return tr("Double Click", "Nhấn đúp", "双击")
+        case .tripleClick: return tr("Triple Click", "Nhấn ba lần", "三击")
+        case .hold: return tr("Hold", "Giữ", "按住")
+        case .drag: return tr("Click & Drag", "Nhấn & Kéo", "点击并拖拽")
+        case .scroll: return tr("Click & Scroll", "Nhấn & Cuộn", "点击并滚动")
         }
     }
 
@@ -177,10 +177,10 @@ extension ButtonGesture {
 extension ScrollSmoothness {
     var title: String {
         switch self {
-        case .off: return tr("Off", "Tắt")
-        case .low: return tr("Low", "Thấp")
-        case .regular: return tr("Regular", "Vừa")
-        case .high: return tr("High", "Cao")
+        case .off: return tr("Off", "Tắt", "关")
+        case .low: return tr("Low", "Thấp", "低")
+        case .regular: return tr("Regular", "Vừa", "中")
+        case .high: return tr("High", "Cao", "高")
         }
     }
 }
@@ -188,18 +188,18 @@ extension ScrollSmoothness {
 extension ScrollSpeed {
     var title: String {
         switch self {
-        case .low: return tr("Low", "Chậm")
-        case .medium: return tr("Medium", "Vừa")
-        case .high: return tr("High", "Nhanh")
+        case .low: return tr("Low", "Chậm", "低")
+        case .medium: return tr("Medium", "Vừa", "中")
+        case .high: return tr("High", "Nhanh", "高")
         }
     }
 }
 
 func buttonName(_ button: Int) -> String {
     switch button {
-    case 0: return tr("Left Button", "Nút trái")
-    case 1: return tr("Right Button", "Nút phải")
-    case 2: return tr("Middle Button", "Nút giữa")
-    default: return tr("Button \(button + 1)", "Nút \(button + 1)")
+    case 0: return tr("Left Button", "Nút trái", "左键")
+    case 1: return tr("Right Button", "Nút phải", "右键")
+    case 2: return tr("Middle Button", "Nút giữa", "中键")
+    default: return tr("Button \(button + 1)", "Nút \(button + 1)", "按键 \(button + 1)")
     }
 }

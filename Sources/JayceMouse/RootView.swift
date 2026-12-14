@@ -6,12 +6,12 @@ enum Page: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .overview: return tr("Overview", "Tổng quan")
-        case .buttons: return tr("Buttons", "Nút bấm")
-        case .scroll: return tr("Scrolling", "Cuộn")
-        case .pointer: return tr("Pointer", "Con trỏ")
-        case .general: return tr("General", "Cài đặt chung")
-        case .about: return tr("About", "Giới thiệu")
+        case .overview: return tr("Overview", "Tổng quan", "概览")
+        case .buttons: return tr("Buttons", "Nút bấm", "按键")
+        case .scroll: return tr("Scrolling", "Cuộn", "滚动")
+        case .pointer: return tr("Pointer", "Con trỏ", "指针")
+        case .general: return tr("General", "Cài đặt chung", "通用")
+        case .about: return tr("About", "Giới thiệu", "关于")
         }
     }
 
@@ -125,7 +125,7 @@ struct RootView: View {
                 .fill(active ? Theme.mint : Color.orange)
                 .frame(width: 8, height: 8)
                 .shadow(color: (active ? Theme.mint : Color.orange).opacity(0.8), radius: 4)
-            Text(active ? tr("Active", "Đang hoạt động") : tr("Needs access", "Cần cấp quyền"))
+            Text(active ? tr("Active", "Đang hoạt động", "已激活") : tr("Needs access", "Cần cấp quyền", "需要权限"))
                 .font(.system(size: 12.5, weight: .semibold))
             Spacer()
         }

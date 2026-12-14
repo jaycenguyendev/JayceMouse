@@ -144,7 +144,7 @@ public struct PointerSettings: Codable, Equatable {
 }
 
 public enum AppLanguage: String, Codable, CaseIterable, Hashable {
-    case system, english, vietnamese
+    case system, english, vietnamese, chinese
 }
 
 public struct GeneralSettings: Codable, Equatable {
