@@ -28,10 +28,10 @@ struct ActivityItem: Identifiable {
 
     var text: String {
         switch event {
-        case .pressed(let button): return tr("\(buttonName(button)) pressed", "Đã nhấn \(buttonName(button))")
-        case .scroll(let kind): return tr("Scroll", "Cuộn") + " · " + kind.title
+        case .pressed(let button): return tr("\(buttonName(button)) pressed", "Đã nhấn \(buttonName(button))", "\(buttonName(button)) 已按下")
+        case .scroll(let kind): return tr("Scroll", "Cuộn", "滚动") + " · " + kind.title
         case .action(let effect): return EffectCatalog.title(for: effect)
-        case .dragStarted: return tr("Drag started", "Bắt đầu kéo")
+        case .dragStarted: return tr("Drag started", "Bắt đầu kéo", "开始拖拽")
         }
     }
 }
@@ -39,14 +39,14 @@ struct ActivityItem: Identifiable {
 extension ScrollActivity {
     var title: String {
         switch self {
-        case .zoom: return tr("Zoom", "Thu phóng")
-        case .switchSpace: return tr("Switch space", "Chuyển Space")
-        case .desktopAndLaunchpad: return tr("Desktop & Launchpad", "Màn hình nền & Launchpad")
-        case .horizontal: return tr("Horizontal", "Ngang")
-        case .quick: return tr("Quick", "Nhanh")
-        case .precise: return tr("Precise", "Chính xác")
-        case .direct: return tr("Direct", "Trực tiếp")
-        case .smooth: return tr("Smooth", "Mượt")
+        case .zoom: return tr("Zoom", "Thu phóng", "缩放")
+        case .switchSpace: return tr("Switch space", "Chuyển Space", "切换桌面")
+        case .desktopAndLaunchpad: return tr("Desktop & Launchpad", "Màn hình nền & Launchpad", "桌面与启动台")
+        case .horizontal: return tr("Horizontal", "Ngang", "水平")
+        case .quick: return tr("Quick", "Nhanh", "快速")
+        case .precise: return tr("Precise", "Chính xác", "精准")
+        case .direct: return tr("Direct", "Trực tiếp", "直接")
+        case .smooth: return tr("Smooth", "Mượt", "平滑")
         }
     }
 }

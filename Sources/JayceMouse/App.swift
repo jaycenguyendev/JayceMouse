@@ -65,7 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // cacheDisplay leaves the main window's page area blank, so pages are drawn from an offscreen RootView.
     private func snapshotPages(into directory: String) {
         let pages = ["overview", "buttons", "scroll", "pointer", "general", "about"]
-        let languages: [AppLanguage] = [.english, .vietnamese]
+        let languages: [AppLanguage] = [.english, .vietnamese, .chinese]
         let model = MainActor.assumeIsolated { AppDelegate.model }
         let original = MainActor.assumeIsolated { model.config.general.language }
         let root = MainActor.assumeIsolated {
@@ -223,15 +223,15 @@ extension AppDelegate: NSMenuDelegate {
     fileprivate func localizeTitles(in menu: NSMenu) {
         for item in menu.items {
             switch item.action {
-            case #selector(showMainWindow): item.title = tr("Open JayceMouse", "Mở JayceMouse")
-            case #selector(toggleButtons(_:)): item.title = tr("Pause Button Actions", "Tạm dừng thao tác nút")
-            case #selector(toggleScroll(_:)): item.title = tr("Pause Scroll Enhancements", "Tạm dừng tăng cường cuộn")
-            case #selector(NSApplication.terminate(_:)): item.title = tr("Quit JayceMouse", "Thoát JayceMouse")
+            case #selector(showMainWindow): item.title = tr("Open JayceMouse", "Mở JayceMouse", "打开 JayceMouse")
+            case #selector(toggleButtons(_:)): item.title = tr("Pause Button Actions", "Tạm dừng thao tác nút", "暂停按键操作")
+            case #selector(toggleScroll(_:)): item.title = tr("Pause Scroll Enhancements", "Tạm dừng tăng cường cuộn", "暂停滚动增强")
+            case #selector(NSApplication.terminate(_:)): item.title = tr("Quit JayceMouse", "Thoát JayceMouse", "退出 JayceMouse")
             default: break
             }
         }
         guard let languageItem = menu.items.first(where: { $0.tag == Self.languageItemTag }) else { return }
-        languageItem.title = tr("Language", "Ngôn ngữ")
+        languageItem.title = tr("Language", "Ngôn ngữ", "语言")
         let current = MainActor.assumeIsolated { AppDelegate.model.config.general.language }
         for choice in languageItem.submenu?.items ?? [] {
             guard let language = (choice.representedObject as? String).flatMap(AppLanguage.init(rawValue:)) else { continue }
@@ -244,7 +244,7 @@ extension AppDelegate: NSMenuDelegate {
         menu.items.filter { $0.tag == Self.mouseItemTag }.forEach(menu.removeItem)
         var items = ConnectedMice.current().map { $0.menuItem() }
         if items.isEmpty {
-            items = [NSMenuItem(title: tr("No mouse connected", "Chưa kết nối chuột"), action: nil, keyEquivalent: "")]
+            items = [NSMenuItem(title: tr("No mouse connected", "Chưa kết nối chuột", "未连接鼠标"), action: nil, keyEquivalent: "")]
         }
         items.append(.separator())
         for (index, item) in items.enumerated() {

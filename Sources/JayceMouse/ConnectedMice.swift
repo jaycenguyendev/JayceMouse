@@ -23,7 +23,7 @@ enum ConnectedMice {
             let product = (property(entry, "Product") as? String)?.trimmingCharacters(in: .whitespaces) ?? ""
             let uniqueID = property(entry, "PhysicalDeviceUniqueID") as? String
             let percent = battery(of: entry) ?? uniqueID.flatMap { accessories.byID[$0] } ?? accessories.byName[product.isEmpty ? "Mouse" : product]
-            mice.append(ConnectedMouse(name: product.isEmpty ? tr("Mouse", "Chuột") : product, batteryPercent: percent))
+            mice.append(ConnectedMouse(name: product.isEmpty ? tr("Mouse", "Chuột", "鼠标") : product, batteryPercent: percent))
         }
         return mice.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -90,7 +90,7 @@ extension ConnectedMouse {
     func menuItem() -> NSMenuItem {
         let item = NSMenuItem(title: name, action: nil, keyEquivalent: "")
         item.view = MouseRowView(mouse: self)
-        item.setAccessibilityLabel(batteryPercent.map { tr("\(name), battery \($0)%", "\(name), pin \($0)%") } ?? name)
+        item.setAccessibilityLabel(batteryPercent.map { tr("\(name), battery \($0)%", "\(name), pin \($0)%", "\(name)，电量 \($0)%") } ?? name)
         return item
     }
 }
@@ -111,7 +111,7 @@ private final class MouseRowView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 120, height: 24))
         autoresizingMask = [.width]
         var tips: [String] = [mouse.name]
-        if mouse.batteryPercent == nil { tips.append(tr("This mouse doesn't report its battery level to macOS.", "Chuột này không báo mức pin cho macOS.")) }
+        if mouse.batteryPercent == nil { tips.append(tr("This mouse doesn't report its battery level to macOS.", "Chuột này không báo mức pin cho macOS.", "此鼠标不会向 macOS 报告电量。")) }
         toolTip = tips.joined(separator: "\n")
     }
 

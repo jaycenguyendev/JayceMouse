@@ -2,9 +2,15 @@ import Foundation
 import JayceMouseCore
 
 enum UILanguage: String {
-    case english, vietnamese
+    case english, vietnamese, chinese
 
-    var locale: Locale { Locale(identifier: self == .vietnamese ? "vi_VN" : "en_US") }
+    var locale: Locale {
+        switch self {
+        case .english: return Locale(identifier: "en_US")
+        case .vietnamese: return Locale(identifier: "vi_VN")
+        case .chinese: return Locale(identifier: "zh_Hans")
+        }
+    }
 }
 
 extension AppLanguage {
@@ -12,15 +18,21 @@ extension AppLanguage {
         switch self {
         case .english: return .english
         case .vietnamese: return .vietnamese
-        case .system: return Locale.preferredLanguages.first?.hasPrefix("vi") == true ? .vietnamese : .english
+        case .chinese: return .chinese
+        case .system:
+            let lang = Locale.preferredLanguages.first ?? "en"
+            if lang.hasPrefix("vi") { return .vietnamese }
+            if lang.hasPrefix("zh") { return .chinese }
+            return .english
         }
     }
 
     var displayName: String {
         switch self {
-        case .system: return tr("System", "Theo hệ thống")
+        case .system: return tr("System", "Theo hệ thống", "系统")
         case .english: return "English"
         case .vietnamese: return "Tiếng Việt"
+        case .chinese: return "简体中文"
         }
     }
 }
@@ -32,6 +44,10 @@ enum L10n {
     static var current: UILanguage = .english
 }
 
-func tr(_ english: String, _ vietnamese: String) -> String {
-    L10n.current == .vietnamese ? vietnamese : english
+func tr(_ english: String, _ vietnamese: String, _ chinese: String) -> String {
+    switch L10n.current {
+    case .english: return english
+    case .vietnamese: return vietnamese
+    case .chinese: return chinese
+    }
 }
